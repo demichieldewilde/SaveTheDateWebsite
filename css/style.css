@@ -1130,6 +1130,17 @@ button.zegel:focus-visible { outline: 3px solid var(--accent); outline-offset: 4
   font: italic 400 16px/1.4 var(--f-tekst);
   color: var(--inkt-zacht);
 }
+/* veel mensen scrollen niet: een duidelijke wegwijzer naar het formulier */
+.std-verder {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 2px;
+  margin: 14px auto 0;
+  font: 500 clamp(22px, 5.5vw, 28px)/1.15 var(--hand);
+  color: #063DA2; text-decoration: none;
+}
+.std-verder:hover span:first-child { text-decoration: underline; text-underline-offset: 4px; }
+.std-verder .pijl { font: 400 34px/1 var(--f-tekst); animation: pijl-op-neer 1.6s ease-in-out infinite; }
+@keyframes pijl-op-neer { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+@media (prefers-reduced-motion: reduce) { .std-verder .pijl { animation: none; } }
 
 .score {
   margin: 22px 0 0;
@@ -1308,3 +1319,4 @@ body:has(.stijlkiezer:not([hidden])) { padding-bottom: 100px; }
   .antwoord { gap: 7px; padding: 9px 10px 9px 8px; font-size: 21px; }
   .antwoord .tekenbloem { width: 28px; height: 28px; }
 }
+#form-blok { scroll-margin-top: 70px; }

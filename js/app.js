@@ -648,9 +648,18 @@
 
   /* ---------- onthulling ---------- */
 
+  // na 10 seconden schuift de pagina vanzelf naar het formulier, tenzij de bezoeker zelf al gescrold heeft
+  let naarFormTimer = null;
+  const naarFormulier = () => $("#form-blok").scrollIntoView({ behavior: "smooth", block: "start" });
+  $("#naar-formulier").addEventListener("click", (e) => { e.preventDefault(); naarFormulier(); });
+
   function onthul() {
     toonScherm("onthulling");
     zetScore();
+    clearTimeout(naarFormTimer);
+    naarFormTimer = setTimeout(() => {
+      if ($("#onthulling").classList.contains("actief") && window.scrollY < 80) naarFormulier();
+    }, 10000);
   }
 
   function zetScore() {

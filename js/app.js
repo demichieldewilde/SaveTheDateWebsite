@@ -38,7 +38,8 @@
   }
 
   function t(sleutel, vars = {}) {
-    const s = TEKSTEN[taal]?.[sleutel] ?? TEKSTEN.nl[sleutel] ?? sleutel;
+    // een ontbrekende tekst toont niets in plaats van de sleutel (zoals "gegevensHieronder")
+    const s = TEKSTEN[taal]?.[sleutel] ?? TEKSTEN.nl[sleutel] ?? "";
     if (typeof s !== "string") return s;
     const standaard = { namen, een: SITE.namen.een, twee: SITE.namen.twee };
     return s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : standaard[k] ?? m));
@@ -471,12 +472,24 @@
     $("#voortgang i").style.width = `${(klaar / QUIZ.length) * 100}%`;
   }
 
+  // na het antwoorden bij een kaart met foto's: zeg dat die per land onder de kaart verschijnen,
+  // maar enkel als ze er echt onder staan (vanaf 900px staan ze ernaast); ook na het draaien of verbreden
+  const smal = matchMedia("(max-width: 899px)");
+  function zetKaartHint() {
+    const q = QUIZ[huidige];
+    if (!q?.kaart || keuzes[huidige] === undefined) return;
+    const fotosOnder = q.kaart.pinnen.some((p) => p.fotos?.length) && smal.matches;
+    $("#vraag-hint").textContent = fotosOnder ? t("kaartFotos") : "";
+  }
+  smal.addEventListener("change", zetKaartHint);
+
   function toonResultaat(animeer) {
     const q = QUIZ[huidige];
     const gekozen = keuzes[huidige];
     const goed = isJuist(q, gekozen);
 
     $("#vraag-hint").textContent = "";
+    zetKaartHint();
     $("#toon-antwoord").hidden = true;
     const box = $("#antwoorden");
     box.classList.add("beantwoord");

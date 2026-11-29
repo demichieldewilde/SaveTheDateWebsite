@@ -481,7 +481,8 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 /* alles wat uit de envelop komt is echt papier: relief, vlekjes en een ruwe rand */
 .brief::before,
-.feedback::before {
+.feedback::before,
+.pin-popup-papier::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -1320,3 +1321,46 @@ body:has(.stijlkiezer:not([hidden])) { padding-bottom: 100px; }
   .antwoord .tekenbloem { width: 28px; height: 28px; }
 }
 #form-blok { scroll-margin-top: 70px; }
+
+/* ---------- popup met uitleg en foto's van een land (na het antwoorden) ---------- */
+.pin-popups .pin-info { display: none; }
+.pin-popups .kaart-rij { grid-template-columns: minmax(0, 1fr); }
+.pin-popup {
+  position: fixed; inset: 0; z-index: 3000;
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: 14px 12px;
+  background: rgba(20, 30, 70, .55);
+  -webkit-overflow-scrolling: touch;
+}
+.pin-popup[hidden] { display: none; }
+.pin-popup-papier {
+  position: relative; isolation: isolate;
+  min-height: 100%;
+  padding: 58px 20px 28px;
+  color: var(--brief-inkt);
+  --inkt: var(--brief-inkt); --inkt-zacht: var(--brief-zacht); --accent: #2C54AE; --lijn: rgba(30, 44, 102, .15);
+  animation: popup-in .25s ease both;
+}
+.pin-popup-papier .pin-info { display: block; padding: 0; border: 0; }
+.pin-popup-papier .pin-info h3 { font-size: 30px; }
+.pin-popup-papier .pin-info p { font-size: 18px; line-height: 1.45; }
+.pin-popup-papier .pin-fotos { columns: 1; }
+.pin-popup-papier .pin-fotos :is(img, video) { max-height: 75svh; }
+.pin-popup-sluit {
+  /* blijft altijd in beeld, ook als je naar de onderste foto's scrolt */
+  position: fixed; top: 20px; right: 18px; z-index: 1;
+  width: 48px; height: 48px; border: 0; border-radius: 50%;
+  background: #063DA2; color: #fff;
+  font: 400 34px/1 var(--f-tekst); cursor: pointer;
+  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, .4);
+}
+body.popup-open { overflow: hidden; }
+/* op een groot scherm: een brief in het midden, foto's in twee kolommen */
+@media (min-width: 900px) {
+  .pin-popup { padding: 40px 24px; }
+  .pin-popup-papier { max-width: 820px; min-height: 0; margin: 0 auto; padding: 48px 48px 36px; }
+  .pin-popup-papier .pin-fotos { columns: var(--kolommen, 2); }
+  .pin-popup-sluit { top: 28px; right: max(28px, calc(50% - 410px - 64px)); }
+}
+@keyframes popup-in { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) { .pin-popup-papier { animation: none; } }

@@ -279,10 +279,13 @@
     binnen.className = "beeld-binnen";
     beeld.className = "vraag-beeld";
     beeld.replaceChildren(binnen);
+    sluitPopup();
     if (kaart) { kaart.remove(); kaart = null; pinnen = []; }
     openPin = null;
     $("#quiz").classList.toggle("is-kaartvraag", Boolean(q.kaart));
     $("#quiz").classList.remove("uitgevouwen");
+    // het vak met uitleg naast of onder de kaart is niet nodig als die in een popup verschijnt
+    $("#quiz").classList.toggle("pin-popups", Boolean(q.kaart?.direct));
     $("#kaart-rij").hidden = !q.kaart;
 
     if (q.kaart) {
@@ -472,16 +475,17 @@
     $("#voortgang i").style.width = `${(klaar / QUIZ.length) * 100}%`;
   }
 
-  // na het antwoorden bij een kaart met foto's: zeg dat die per land onder de kaart verschijnen,
-  // maar enkel als ze er echt onder staan (vanaf 900px staan ze ernaast); ook na het draaien of verbreden
-  const smal = matchMedia("(max-width: 899px)");
+  // na het antwoorden bij een kaart: een tik op een pin opent een popup met de uitleg en de foto's,
+  // dus het vak naast of onder de kaart is niet meer nodig en de kaart krijgt de volle breedte
   function zetKaartHint() {
     const q = QUIZ[huidige];
     if (!q?.kaart || keuzes[huidige] === undefined) return;
-    const fotosOnder = q.kaart.pinnen.some((p) => p.fotos?.length) && smal.matches;
-    $("#vraag-hint").textContent = fotosOnder ? t("kaartFotos") : "";
+    if (!$("#quiz").classList.contains("pin-popups")) {
+      $("#quiz").classList.add("pin-popups");
+      setTimeout(() => kaart?.invalidateSize(), 50);
+    }
+    $("#vraag-hint").textContent = t("kaartFotos");
   }
-  smal.addEventListener("change", zetKaartHint);
 
   function toonResultaat(animeer) {
     const q = QUIZ[huidige];
@@ -605,8 +609,19 @@
   // na het tonen: klik op een pin om te zien wat we daar deden
   function toonPinInfo(i) {
     const q = QUIZ[huidige];
-    const info = $("#pin-info");
+    // na het antwoorden (of meteen, bij een kaart die direct toont): uitleg en foto's in een popup over het hele scherm
+    if (i != null && (keuzes[huidige] !== undefined || q.kaart.direct)) {
+      vulPinInfo($("#pin-popup-inhoud"), q, i);
+      openPopup();
+      pinnen.forEach((m, j) => m.getElement()?.classList.toggle("open", j === i));
+      return;
+    }
     openPin = i;
+    vulPinInfo($("#pin-info"), q, i);
+    pinnen.forEach((m, j) => m.getElement()?.classList.toggle("open", j === i));
+  }
+
+  function vulPinInfo(info, q, i) {
     info.replaceChildren();
     if (i == null) {
       const p = document.createElement("p");
@@ -629,8 +644,27 @@
       pin.fotos.forEach((src) => rij.append(maakMedia(src)));
       info.append(rij);
     }
-    pinnen.forEach((m, j) => m.getElement()?.classList.toggle("open", j === i));
   }
+
+  function openPopup() {
+    const popup = $("#pin-popup");
+    popup.hidden = false;
+    popup.scrollTop = 0;
+    document.body.classList.add("popup-open");
+    $("#pin-popup-sluit").focus({ preventScroll: true });
+  }
+  function sluitPopup() {
+    const popup = $("#pin-popup");
+    if (popup.hidden) return;
+    popup.hidden = true;
+    $("#pin-popup-inhoud").replaceChildren(); // filmpjes stoppen meteen
+    document.body.classList.remove("popup-open");
+    pinnen.forEach((m) => m.getElement()?.classList.remove("open"));
+  }
+  $("#pin-popup-sluit").addEventListener("click", sluitPopup);
+  // een klik naast het papier sluit de popup ook
+  $("#pin-popup").addEventListener("click", (e) => { if (e.target === e.currentTarget) sluitPopup(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") sluitPopup(); });
 
   // vorige en volgende vraag, ook zonder te antwoorden
   function gaNaarVraag(i) {

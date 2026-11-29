@@ -605,6 +605,9 @@ button.zegel:focus-visible { outline: 3px solid var(--accent); outline-offset: 4
   from { transform: translateY(105%); }
   to { transform: none; }
 }
+/* vangnet (zie briefVangnet in app.js): na het uitschuiven staat de brief zeker op zijn plaats */
+.scene.brief-klaar .brief,
+#intro-scene.open.brief-klaar .brief { animation: none; transform: none; }
 
 /* ---------- Intro ---------- */
 #intro.actief {

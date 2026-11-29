@@ -145,6 +145,8 @@
   function sluitUitnodiging() {
     introScene.classList.add("dicht");
     introScene.classList.remove("open");
+    clearTimeout(introScene.vangnet);
+    introScene.classList.remove("brief-klaar");
     meetZak();
     zetVoetTekst();
   }
@@ -153,6 +155,7 @@
     introScene.classList.remove("dicht");
     introScene.classList.add("open");
     zetVoetTekst();
+    briefVangnet(introScene, 2000);
   }
   // zolang de envelop dicht is, opent een klik (ook op het zegel) de envelop in plaats van de quiz te starten
   introScene.addEventListener("click", (e) => {
@@ -170,6 +173,15 @@
     scene.classList.remove("binnen");
     void scene.offsetWidth;
     scene.classList.add("binnen");
+    briefVangnet(scene, 2200);
+  }
+
+  // vangnet: sommige gsm-browsers (bv. in Messenger) maken het uitschuiven van de brief niet af, waardoor
+  // die onzichtbaar in de envelop blijft zitten. Na afloop zetten we de brief daarom altijd vast op zijn plaats.
+  function briefVangnet(scene, ms) {
+    scene.classList.remove("brief-klaar");
+    clearTimeout(scene.vangnet);
+    scene.vangnet = setTimeout(() => scene.classList.add("brief-klaar"), ms);
   }
 
   /* ---------- quiz ---------- */

@@ -389,9 +389,9 @@ window.QUIZ = [
     antwoorden: [{ nl: "2" }, { nl: "4" }, { nl: "6" }, { nl: "8" }, { nl: "10" }],
     juist: 2,
     uitleg: {
-      nl: "Amélie heeft 6 neven en nichten. Ze heeft 2 nichten langs papa's kant en 6 neven en nichten langs mama's kant. (Ja hoor, je berekening klopt. Maar hoe kan het dan dat het juiste antwoord toch 6 is?)",
-      fr: "Amélie a 6 cousins et cousines. Elle a 2 cousines du côté de son papa et 6 cousins et cousines du côté de sa maman. (Oui, oui, ton calcul est juste. Mais alors, comment se fait-il que la bonne réponse soit quand même 6 ?)",
-      en: "Amélie has 6 cousins. She has 2 cousins on her dad's side and 6 cousins on her mum's side. (Yes, your maths is right. So how can the right answer still be 6?)",
+      nl: "Amélie heeft 6 neven en nichten. Ze heeft 2 nichten langs papa's kant en 6 neven en nichten langs mama's kant. (Maar hoe kan het dan dat het juiste antwoord toch 6 is? Bekijk de foto's om het op te lossen.)",
+      fr: "Amélie a 6 cousins et cousines. Elle a 2 cousines du côté de son papa et 6 cousins et cousines du côté de sa maman. (Mais alors, comment se fait-il que la bonne réponse soit quand même 6 ? Regarde les photos pour résoudre l'énigme.)",
+      en: "Amélie has 6 cousins. She has 2 cousins on her dad's side and 6 cousins on her mum's side. (So how can the right answer still be 6? Look at the photos to solve it.)",
     },
     fotoNa: {
       foto: ["fotos/familie-binnen-oma.jpg", "fotos/familie-tuinbank.jpg"],
